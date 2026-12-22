@@ -25,7 +25,7 @@ For every open card, collect:
 
 A comment is tagged when it starts with `[<role>]`, matched by `\[([a-z-]+-expert|designer|orchestrator)\]`. Role names can contain hyphens; make sure the pattern matches every role in `owners`.
 
-Also read the Factory room's comments since the last run. The time of the last run is kept in `.factory/last-run` in the workspace root.
+Also list the pull requests merged since the last run, with their owner and the cards they close or are part of, and read the Factory room's comments since the last run. The time of the last run is kept in `.factory/last-run` in the workspace root.
 
 Then call `ListAgents`. An owner that isn't running is reported as "not running". Never give its card to another expert.
 
@@ -56,14 +56,24 @@ Rules for you:
 - Start every comment you write with `[orchestrator]`.
 - Never write an untagged comment, `approved` or `changes:` yourself.
 
-## 3. Stories and the room
+## 3. After merges
+
+For each owner with pull requests merged since the last run, send one message listing them, and ask it to:
+
+1. Check that each card the pull request closes is closed. For a card it is only part of, close it with a tagged comment when every part is merged; otherwise say on the card what is left.
+2. Remove the worktree and the local branch, and pull the main checkout.
+3. Tell the owners of cards that say `Depends on` the closed card that they are unblocked, in the Factory room.
+
+Stories and cross-cutting cards go to product-expert. Pull requests in `agent-skills` are yours; do the same steps yourself.
+
+## 4. Stories and the room
 
 - **A story whose tasks are all closed:** ask product-expert to tick its acceptance criteria, close it, and make the demo deck.
 - **`[needs user]` posts:** list them under "Waiting on you".
 - **`[settled]` posts:** summarise them for the human.
 - **Posts that name experts who haven't replied since the last run:** nudge those experts to answer in the room.
 
-## 4. Report
+## 5. Report
 
 When nothing changed since the last pass, say so in one line. Otherwise:
 
@@ -72,8 +82,8 @@ When nothing changed since the last pass, say so in one line. Otherwise:
 3. **Room:** settled outcomes since the last pass.
 4. **Not running:** experts with cards whose sessions aren't running.
 
-## 5. Finish
+## 6. Finish
 
 Unless this was a dry run, write the current time to `.factory/last-run`.
 
-With `--dry-run`, do steps 1 to 4 and list the messages you would send, but send none and don't update `.factory/last-run`.
+With `--dry-run`, do steps 1 to 5 and list the messages you would send, but send none and don't update `.factory/last-run`.

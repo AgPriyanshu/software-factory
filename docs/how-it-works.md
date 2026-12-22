@@ -91,8 +91,9 @@ The orchestrator summarises `[settled]` posts for the human and lists `[needs us
    - pass on an approval or a `changes:` comment
    - forward a human comment
    - ask for a conflicting pull request to be updated
-4. Asks product-expert to close any story whose tasks are all closed.
-5. Reports to the human under three headings: "Waiting on you", "In flight" and "Room".
+4. For each pull request merged since the last pass, asks its owner to confirm the card closed, remove the worktree, and tell whoever the merge unblocks.
+5. Asks product-expert to close any story whose tasks are all closed.
+6. Reports to the human under three headings: "Waiting on you", "In flight" and "Room".
 
 ## Ground rules for every agent
 

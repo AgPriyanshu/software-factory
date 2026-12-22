@@ -18,3 +18,5 @@ Each lesson comes from something that went wrong in the first factory run, and e
 | A repo's main checkout was switched to a feature branch while other sessions used it. | Keep main checkouts on their default branch. Change code only in worktrees. |
 | A new repo was missing on the hosting server, so its expert couldn't push. | Create every repo on the server before its first card. |
 | AI attribution trailers ended up in commit history and needed rewriting before the first push. | No attribution in commits, descriptions or comments, set in every repo's AGENTS.md from day one. |
+| The human merged pull requests and couldn't tell whether anyone followed up: cards closed, worktrees removed, waiting experts unblocked. | After every merge, the owner confirms the card closed, removes its worktree, and tells whoever it unblocks. The orchestrator's pass checks this. |
+| Five watchers polling every 3 minutes, plus a 5-minute orchestrator pass that read every card, hit the board's API rate limit. | Poll less often (watchers every 5 to 10 minutes, the orchestrator every 15), and read only cards that changed. |
